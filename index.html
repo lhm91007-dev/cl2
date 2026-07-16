@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Alonso Herra Miranda - Portafolio</title>
+    <!-- Font Awesome para Iconos -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <!-- Google Fonts -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --dark: #0a0f1d;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 50%, #141e30 0%, #0a0f1d 100%);
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--primary);
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        .contact-item i {
+            color: var(--primary);
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #000;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(0, 242, 254, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 242, 254, 0.5);
+        }
+
+        .profile-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+        }
+
+        h2 i {
+            color: var(--primary);
+        }
+
+        .profile-box p {
+            line-height: 1.7;
+            color: #94a3b8;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .job-company {
+            color: var(--secondary);
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .job-date {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .job-details {
+            list-style: none;
+        }
+
+        .job-details li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .job-details li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        .side-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            margin-bottom: 30px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag i {
+            color: var(--secondary);
+        }
+
+        .edu-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .edu-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .edu-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+
+        .edu-inst {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+        <!-- Encabezado / Contacto completo -->
+        <header>
+            <h1>LUIS ALONSO HERRA MIRANDA</h1>
+            <div class="subtitle">Informática Empresarial (Automatización con IA)</div>
+            
+            <div class="contact-grid">
+                <div class="contact-item"><i class="fa-solid fa-location-dot"></i> Alajuela, Costa Rica</div>
+                <div class="contact-item"><i class="fa-solid fa-phone"></i> 6468-0539 / 8865-5240</div>
+                <div class="contact-item"><i class="fa-solid fa-envelope"></i> lhm91007@gmail.com</div>
+                <div class="contact-item"><i class="fa-solid fa-id-card"></i> Licencia B1 (100% puntos)</div>
+            </div>
+
+            <button class="btn-download" onclick="window.print()">
+                <i class="fa-solid fa-file-arrow-down"></i> Descargar Currículum
+            </button>
+        </header>
+
+        <!-- Perfil Profesional -->
+        <section class="profile-box">
+            <h2><i class="fa-solid fa-user-tie"></i> Perfil Profesional</h2>
+            <p>Técnico especializado en Informática Empresarial y Contabilidad con un enfoque híbrido en soporte técnico avanzado y desarrollo digital. Optimización de procesos mediante el uso estratégico de Inteligencia Artificial (IA) y desarrollo web. Resolución de problemas técnicos complejos y gestión comercial orientada a resultados.</p>
+        </section>
+
+        <div class="main-grid">
+            
+            <!-- Izquierda: Experiencia Laboral Completa sin recortes -->
+            <section>
+                <h2 style="margin-bottom: 30px;"><i class="fa-solid fa-briefcase"></i> Experiencia Laboral</h2>
+                <div class="timeline">
+                    
+                    <div class="timeline-item">
+                        <div class="job-title">Administrador y Desarrollador</div>
+                        <div class="job-company">Proyecto-Multidigitalcr</div>
+                        <div class="job-date">2021 – 2026</div>
+                        <ul class="job-details">
+                            <li><strong>Desarrollo Web:</strong> Creación de sitios profesionales en WordPress, Wix y Squarespace.</li>
+                            <li><strong>Programación:</strong> Desarrollo en Python, C++ y Java con gestión de bases de datos SQL.</li>
